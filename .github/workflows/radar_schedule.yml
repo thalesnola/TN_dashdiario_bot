@@ -1,0 +1,75 @@
+name: TN Dash Diário — Execução Automática
+
+on:
+  schedule:
+    # ==========================================================================
+    # Escolha a periodicidade desejada (horário em UTC = Brasília + 3 horas)
+    # Exemplos para rodar às 07:00 de Brasília (= 10:00 UTC):
+    #   Diário    : '0 10 * * *'
+    #   Semanal   : '0 10 * * 1'      (toda segunda-feira)
+    #   Quinzenal : '0 10 1,15 * *'   (dias 1 e 15 de cada mês)
+    #   Mensal    : '0 10 1 * *'      (todo dia 1º do mês)
+    # ==========================================================================
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Modo teste (não envia Telegram/E-mail, apenas gera artefatos)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+jobs:
+  run-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar FFmpeg (para mixagem do podcast MP3)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Instalar dependências Python
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Executar coleta, dashboard HTML, podcast e entregas
+        env:
+          RADAR_CONFIG: config/radar.yaml
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EMAIL_ENABLED: ${{ secrets.EMAIL_ENABLED || 'false' }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_ATTACH_AUDIO: ${{ secrets.EMAIL_ATTACH_AUDIO || 'false' }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          RSSHUB_BASE_URL: ${{ secrets.RSSHUB_BASE_URL }}
+        run: python -m src.main
+
+      - name: Disponibilizar HTML, Podcast e CSV como artefatos do workflow
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-edicao-${{ github.run_number }}
+          path: |
+            output/*.html
+            output/*.mp3
+            data/archive/*.csv
+          if-no-files-found: ignore
+          retention-days: 30

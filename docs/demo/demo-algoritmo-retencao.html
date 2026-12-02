@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar — Algoritmo &amp; Retenção em Redes Sociais (DEMO) — 02/12/2026</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #18223d;
+      --text: #edf2ff;
+      --muted: #9aa7c7;
+      --accent: #60a5fa;
+      --accent-2: #a78bfa;
+      --border: #253256;
+      --badge-bg: #1e2a4a;
+      --track: #1f2b4b;
+      --read-opacity: 0.52;
+    }
+    body.light {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8faff;
+      --text: #111827;
+      --muted: #5b6478;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --border: #dce3f0;
+      --badge-bg: #eef2ff;
+      --track: #e5eaf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 1.18rem; letter-spacing: -0.01em; }
+    .subtitle { margin: 6px 0 0; opacity: 0.92; font-size: 0.93rem; }
+    .theme-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.14);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .stat strong { display: block; font-size: 1.2rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .panel-head { margin-bottom: 14px; }
+    .panel-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .chart-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px 8px;
+      margin-bottom: 14px;
+    }
+    .svg-label { fill: var(--text); font-size: 12.5px; font-weight: 600; }
+    .svg-value { fill: var(--muted); font-size: 11.5px; font-weight: 600; }
+    .svg-track { fill: var(--track); }
+    .topic-meta-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .topic-meta-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+    }
+    .topic-meta-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .topic-rank { font-weight: 800; font-size: 0.95rem; }
+    .topic-share {
+      margin-left: auto;
+      background: var(--badge-bg);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .topic-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topic-meta-grid span { display: block; color: var(--muted); font-size: 0.74rem; }
+    .topic-meta-line { color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+    .topic-meta-line span { color: var(--text); font-weight: 600; }
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .insight-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .insight-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .insight-card h3 { margin: 0 0 6px; font-size: 0.96rem; line-height: 1.35; }
+    .insight-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .section-divider { margin: 22px 0 12px; }
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    #search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card.is-read { opacity: var(--read-opacity); }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge.type { color: var(--accent-2); }
+    .badge.region { color: var(--muted); }
+    .badge.topic-tag { color: var(--muted); font-weight: 500; }
+    .time { margin-left: auto; color: var(--muted); }
+    .card-title { margin: 0 0 6px; font-size: 1.06rem; line-height: 1.35; }
+    .card-title a { color: var(--text); text-decoration: none; }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .orig-title { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; font-style: italic; }
+    .summary { margin: 0 0 12px; color: var(--text); opacity: 0.92; font-size: 0.92rem; }
+    .related {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: var(--badge-bg);
+      border-radius: 8px;
+    }
+    .related a { color: var(--accent); text-decoration: none; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.84rem;
+    }
+    .source { color: var(--muted); }
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .read-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .open-btn {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    details.health {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    details.health summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    details.health ul { padding-left: 18px; margin: 10px 0 0; }
+    details.health li { margin-bottom: 4px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin: 22px 0 10px; }
+    .kikico-brand {
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .kikico-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .kikico-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .kikico-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .kikico-link:hover { filter: brightness(1.08); text-decoration: underline; }
+    .kikico-tagline { margin: 0; font-size: 0.86rem; font-weight: 600; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>📈 Radar — Algoritmo &amp; Retenção em Redes Sociais (DEMO) — 02/12/2026</h1>
+          <p class="subtitle">Dados fictícios de demonstração • Curadoria automatizada com gráficos, hashtags e insights (BR &amp; Mundo)</p>
+        </div>
+        <button class="theme-btn" type="button" onclick="toggleTheme()">🌗 Alternar Tema</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>6</strong>Destaques no Feed</div>
+        <div class="stat"><strong>6</strong>Itens Analisados</div>
+        <div class="stat"><strong>2 / 4</strong>Global / Brasil</div>
+        <div class="stat"><strong>6</strong>Hashtags em Alta</div>
+      </div>
+    </header>
+
+    
+    <section class="panel analytics-panel">
+      <div class="panel-head">
+        <div>
+          <h2>📊 Top 3 Temas em Alta — Algoritmo &amp; Retenção</h2>
+          <p class="panel-sub">
+            Metadados consolidados sobre <strong>6 publicações únicas</strong>
+            (40 itens brutos coletados).
+          </p>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 600 166" width="100%" role="img" aria-label="Gráfico dos principais temas">
+          
+            <g transform="translate(0, 0)">
+              <text x="0" y="14" class="svg-label">#1 Retenção, Ganchos &amp; Watch Time</text>
+              <text x="596" y="14" text-anchor="end" class="svg-value">4 publicações (66.7%)</text>
+              <rect x="0" y="22" width="596" height="16" rx="8" class="svg-track" />
+              <rect x="0" y="22" width="596.0" height="16" rx="8" fill="#60a5fa" />
+            </g>
+            
+            <g transform="translate(0, 54)">
+              <text x="0" y="14" class="svg-label">#2 Algoritmos &amp; Distribuição Orgânica</text>
+              <text x="596" y="14" text-anchor="end" class="svg-value">3 publicações (50.0%)</text>
+              <rect x="0" y="22" width="596" height="16" rx="8" class="svg-track" />
+              <rect x="0" y="22" width="447.0" height="16" rx="8" fill="#a78bfa" />
+            </g>
+            
+            <g transform="translate(0, 108)">
+              <text x="0" y="14" class="svg-label">#3 Vídeos Curtos (Reels, Shorts &amp; TikTok)</text>
+              <text x="596" y="14" text-anchor="end" class="svg-value">2 publicações (33.3%)</text>
+              <rect x="0" y="22" width="596" height="16" rx="8" class="svg-track" />
+              <rect x="0" y="22" width="298.0" height="16" rx="8" fill="#34d399" />
+            </g>
+            
+        </svg>
+      </div>
+      <div class="topic-meta-list">
+        
+            <div class="topic-meta-card" style="border-top: 3px solid #60a5fa;">
+              <div class="topic-meta-head">
+                <span class="topic-rank" style="color: #60a5fa;">#1</span>
+                <strong>Retenção, Ganchos &amp; Watch Time</strong>
+                <span class="topic-share">66.7%</span>
+              </div>
+              <div class="topic-meta-grid">
+                <div><span>Volume</span><strong>4 itens</strong></div>
+                <div><span>Origem</span><strong>🌐 1 · 🇧🇷 3</strong></div>
+              </div>
+              <div class="topic-meta-line"><span>Principais fontes:</span> Observatório Social BR (Demo), Creator Metrics Lab (Demo), Estratégia Digital Hoje (Demo)</div>
+            </div>
+            
+            <div class="topic-meta-card" style="border-top: 3px solid #a78bfa;">
+              <div class="topic-meta-head">
+                <span class="topic-rank" style="color: #a78bfa;">#2</span>
+                <strong>Algoritmos &amp; Distribuição Orgânica</strong>
+                <span class="topic-share">50.0%</span>
+              </div>
+              <div class="topic-meta-grid">
+                <div><span>Volume</span><strong>3 itens</strong></div>
+                <div><span>Origem</span><strong>🌐 1 · 🇧🇷 2</strong></div>
+              </div>
+              <div class="topic-meta-line"><span>Principais fontes:</span> Observatório Social BR (Demo), Radar TikTok &amp; Trends (Demo), Marketing Data Review (Demo)</div>
+            </div>
+            
+            <div class="topic-meta-card" style="border-top: 3px solid #34d399;">
+              <div class="topic-meta-head">
+                <span class="topic-rank" style="color: #34d399;">#3</span>
+                <strong>Vídeos Curtos (Reels, Shorts &amp; TikTok)</strong>
+                <span class="topic-share">33.3%</span>
+              </div>
+              <div class="topic-meta-grid">
+                <div><span>Volume</span><strong>2 itens</strong></div>
+                <div><span>Origem</span><strong>🌐 1 · 🇧🇷 1</strong></div>
+              </div>
+              <div class="topic-meta-line"><span>Principais fontes:</span> Creator Metrics Lab (Demo), Radar TikTok &amp; Trends (Demo)</div>
+            </div>
+            
+      </div>
+    </section>
+    
+    
+    <section class="panel hashtags-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🏷️ Principais Hashtags &amp; Termos em Alta</h2>
+          <p class="panel-sub">
+            Termos e hashtags de maior recorrência — úteis para SEO social, legendas, anúncios e segmentação de campanhas.
+          </p>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 600 222" width="100%" role="img" aria-label="Gráfico das principais hashtags">
+          
+            <g transform="translate(0, 0)">
+              <text x="0" y="18" class="svg-label">#Retencao</text>
+              <rect x="150" y="6" width="390" height="16" rx="8" class="svg-track" />
+              <rect x="150" y="6" width="390.0" height="16" rx="8" fill="#38bdf8" />
+              <text x="596" y="18" text-anchor="end" class="svg-value">4x (67%)</text>
+            </g>
+            
+            <g transform="translate(0, 36)">
+              <text x="0" y="18" class="svg-label">#Reels</text>
+              <rect x="150" y="6" width="390" height="16" rx="8" class="svg-track" />
+              <rect x="150" y="6" width="195.0" height="16" rx="8" fill="#818cf8" />
+              <text x="596" y="18" text-anchor="end" class="svg-value">2x (33%)</text>
+            </g>
+            
+            <g transform="translate(0, 72)">
+              <text x="0" y="18" class="svg-label">#WatchTime</text>
+              <rect x="150" y="6" width="390" height="16" rx="8" class="svg-track" />
+              <rect x="150" y="6" width="195.0" height="16" rx="8" fill="#c084fc" />
+              <text x="596" y="18" text-anchor="end" class="svg-value">2x (33%)</text>
+            </g>
+            
+            <g transform="translate(0, 108)">
+              <text x="0" y="18" class="svg-label">#YouTubeShorts</text>
+              <rect x="150" y="6" width="390" height="16" rx="8" class="svg-track" />
+              <rect x="150" y="6" width="195.0" height="16" rx="8" fill="#34d399" />
+              <text x="596" y="18" text-anchor="end" class="svg-value">2x (33%)</text>
+            </g>
+            
+            <g transform="translate(0, 144)">
+              <text x="0" y="18" class="svg-label">#Algoritmo</text>
+              <rect x="150" y="6" width="390" height="16" rx="8" class="svg-track" />
+              <rect x="150" y="6" width="195.0" height="16" rx="8" fill="#fbbf24" />
+              <text x="596" y="18" text-anchor="end" class="svg-value">2x (33%)</text>
+            </g>
+            
+            <g transform="translate(0, 180)">
+              <text x="0" y="18" class="svg-label">#GeracaoDeLeads</text>
+              <rect x="150" y="6" width="390" height="16" rx="8" class="svg-track" />
+              <rect x="150" y="6" width="195.0" height="16" rx="8" fill="#f472b6" />
+              <text x="596" y="18" text-anchor="end" class="svg-value">2x (33%)</text>
+            </g>
+            
+        </svg>
+      </div>
+    </section>
+    
+    
+    <section class="panel insights-panel">
+      <div class="panel-head">
+        <div>
+          <h2>💡 Insights Estratégicos &amp; Oportunidades</h2>
+          <p class="panel-sub">
+            Leitura executiva automática para pautas, captação de leads e reposicionamento de campanhas.
+          </p>
+        </div>
+      </div>
+      <div class="insights-grid">
+        
+            <div class="insight-card">
+              <span class="insight-badge">🔥 Tema Dominante</span>
+              <h3>Retenção, Ganchos &amp; Watch Time concentra 67% do volume analisado</h3>
+              <p>Com 4 publicações únicas (3 BR · 1 Global), este é o eixo de maior tração para pautas imediatas, conteúdo topo de funil e captação de atenção.</p>
+            </div>
+            
+            <div class="insight-card">
+              <span class="insight-badge">🎯 Alta Convergência</span>
+              <h3>Assunto repercutido em 3 fontes simultâneas</h3>
+              <p>&quot;Instagram expande peso do tempo de retenção nos primeiros 3 segundos e envios por DM no alcance de Reels&quot; apareceu em múltiplas fontes (Observatório Social BR (Demo) e correlatas) — sinal forte de tendência quente para posicionamento rápido ou campanha reativa.</p>
+            </div>
+            
+            <div class="insight-card">
+              <span class="insight-badge">📣 Radar de Campanhas &amp; Leads</span>
+              <h3>Hashtags e termos com maior recorrência: #Retencao, #Reels, #WatchTime</h3>
+              <p>Use estes termos em títulos, legendas, anúncios e criativos de redes sociais; no consolidado mensal/anual eles ajudam a orientar reposicionamento de marca e geração de leads.</p>
+            </div>
+            
+      </div>
+    </section>
+    
+
+    <div class="section-divider">
+      <h2>📰 Principais Notícias &amp; Conteúdos Curados</h2>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="🔎 Buscar por título, resumo, fonte ou hashtag..." oninput="applyFilters()" />
+      <div class="pills"><button class="pill active" data-filter="all">Todos</button><button class="pill" data-filter="cat:Algoritmos">Algoritmos</button><button class="pill" data-filter="cat:Estratégia &amp; Leads">Estratégia &amp; Leads</button><button class="pill" data-filter="cat:TikTok &amp; Tendências">TikTok &amp; Tendências</button><button class="pill" data-filter="cat:YouTube &amp; Shorts">YouTube &amp; Shorts</button><button class="pill" data-filter="region:br">🇧🇷 Brasil</button><button class="pill" data-filter="region:global">🌐 Global</button></div>
+    </div>
+
+    <main id="feed">
+      
+            <article class="card" data-id="demo01" data-category="Algoritmos" data-type="news" data-region="br">
+              <div class="meta">
+                <span class="badge cat">Algoritmos</span>
+                <span class="badge type">Artigo / Portal</span>
+                <span class="badge region">🇧🇷 Brasil</span>
+                <span class="badge topic-tag">#Retencao</span><span class="badge topic-tag">#AlgoritmoInstagram</span><span class="badge topic-tag">#Reels</span>
+                <span class="time">02/12 04:00</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://exemplo.org/instagram-retencao-reels-dm" target="_blank" rel="noopener noreferrer">Instagram expande peso do tempo de retenção nos primeiros 3 segundos e envios por DM no alcance de Reels</a>
+              </h3>
+              
+              <p class="summary">Análise de 120 mil vídeos curtos aponta que retenção inicial acima de 72% e compartilhamentos privados multiplicam o alcance fora da base em até 3,4x.</p>
+              <div class="related">Também repercutiu em: <a href="https://exemplo.org/creator-pulse-reels" target="_blank" rel="noopener noreferrer">Creator Pulse Global (Demo)</a> · <a href="https://exemplo.org/midia-dados-dm" target="_blank" rel="noopener noreferrer">Mídia &amp; Dados (Demo)</a></div>
+              <div class="card-footer">
+                <span class="source">Fonte: <strong>Observatório Social BR (Demo)</strong></span>
+                <div class="actions">
+                  <button class="read-btn" type="button" onclick="toggleRead('demo01', this)">Marcar lido</button>
+                  <a class="open-btn" href="https://exemplo.org/instagram-retencao-reels-dm" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card" data-id="demo02" data-category="YouTube &amp; Shorts" data-type="youtube" data-region="global">
+              <div class="meta">
+                <span class="badge cat">YouTube &amp; Shorts</span>
+                <span class="badge type">YouTube</span>
+                <span class="badge region">🌐 Global</span>
+                <span class="badge topic-tag">#YouTubeShorts</span><span class="badge topic-tag">#WatchTime</span><span class="badge topic-tag">#Retencao</span>
+                <span class="time">02/12 02:00</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://exemplo.org/youtube-shorts-hook-loop" target="_blank" rel="noopener noreferrer">YouTube Shorts testa pontuação dinâmica de gancho e premia finais em loop que elevam o tempo médio de exibição</a>
+              </h3>
+              <div class="orig-title">Original: YouTube Shorts tests dynamic hook scoring and rewards loop-friendly endings for higher average view duration</div>
+              <p class="summary">Criadores que eliminam introduções longas e conectam o último segundo ao gancho inicial registraram salto médio de 18% na retenção total.</p>
+              <div class="related">Também repercutiu em: <a href="https://exemplo.org/video-growth-shorts" target="_blank" rel="noopener noreferrer">Video Growth Weekly (Demo)</a></div>
+              <div class="card-footer">
+                <span class="source">Fonte: <strong>Creator Metrics Lab (Demo)</strong></span>
+                <div class="actions">
+                  <button class="read-btn" type="button" onclick="toggleRead('demo02', this)">Marcar lido</button>
+                  <a class="open-btn" href="https://exemplo.org/youtube-shorts-hook-loop" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card" data-id="demo03" data-category="TikTok &amp; Tendências" data-type="news" data-region="br">
+              <div class="meta">
+                <span class="badge cat">TikTok &amp; Tendências</span>
+                <span class="badge type">Artigo / Portal</span>
+                <span class="badge region">🇧🇷 Brasil</span>
+                <span class="badge topic-tag">#TikTokSEO</span><span class="badge topic-tag">#Algoritmo</span><span class="badge topic-tag">#AlcanceOrganico</span>
+                <span class="time">02/12 00:00</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://exemplo.org/tiktok-seo-social-busca" target="_blank" rel="noopener noreferrer">TikTok reforça SEO social na busca interna: legendas estruturadas e fala clara aumentam descoberta orgânica</a>
+              </h3>
+              
+              <p class="summary">Vídeos que citam a palavra-chave nos primeiros 5 segundos e reforçam o termo no texto na tela mantêm cauda longa de visualizações por semanas.</p>
+              
+              <div class="card-footer">
+                <span class="source">Fonte: <strong>Radar TikTok &amp; Trends (Demo)</strong></span>
+                <div class="actions">
+                  <button class="read-btn" type="button" onclick="toggleRead('demo03', this)">Marcar lido</button>
+                  <a class="open-btn" href="https://exemplo.org/tiktok-seo-social-busca" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card" data-id="demo04" data-category="Estratégia &amp; Leads" data-type="news" data-region="br">
+              <div class="meta">
+                <span class="badge cat">Estratégia &amp; Leads</span>
+                <span class="badge type">Artigo / Portal</span>
+                <span class="badge region">🇧🇷 Brasil</span>
+                <span class="badge topic-tag">#GeracaoDeLeads</span><span class="badge topic-tag">#Retencao</span><span class="badge topic-tag">#Reels</span>
+                <span class="time">01/12 21:00</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://exemplo.org/carrosseis-salvamentos-leads" target="_blank" rel="noopener noreferrer">Carrosséis educativos com narrativa em 7 quadros voltam a liderar salvamentos e geração de leads B2B</a>
+              </h3>
+              
+              <p class="summary">Estudo comparativo mostra que carrosséis com promessa específica na capa e checklist final convertem 2,1x mais cliques para listas e canais.</p>
+              
+              <div class="card-footer">
+                <span class="source">Fonte: <strong>Estratégia Digital Hoje (Demo)</strong></span>
+                <div class="actions">
+                  <button class="read-btn" type="button" onclick="toggleRead('demo04', this)">Marcar lido</button>
+                  <a class="open-btn" href="https://exemplo.org/carrosseis-salvamentos-leads" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card" data-id="demo05" data-category="Estratégia &amp; Leads" data-type="podcast" data-region="global">
+              <div class="meta">
+                <span class="badge cat">Estratégia &amp; Leads</span>
+                <span class="badge type">Podcast</span>
+                <span class="badge region">🌐 Global</span>
+                <span class="badge topic-tag">#MarketingDigital</span><span class="badge topic-tag">#GeracaoDeLeads</span><span class="badge topic-tag">#Algoritmo</span>
+                <span class="time">01/12 19:00</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://exemplo.org/brands-reposition-benchmarks" target="_blank" rel="noopener noreferrer">Como marcas reposicionam campanhas sociais usando benchmarks trimestrais de hashtags e retenção</a>
+              </h3>
+              <div class="orig-title">Original: How brands reposition social campaigns using quarterly hashtag &amp; retention benchmarks</div>
+              <p class="summary">Equipes de marketing que consolidam dados semanais em relatórios mensais reduzem o custo por lead em 27% ao ajustar criativos antes da saturação.</p>
+              
+              <div class="card-footer">
+                <span class="source">Fonte: <strong>Marketing Data Review (Demo)</strong></span>
+                <div class="actions">
+                  <button class="read-btn" type="button" onclick="toggleRead('demo05', this)">Marcar lido</button>
+                  <a class="open-btn" href="https://exemplo.org/brands-reposition-benchmarks" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="card" data-id="demo06" data-category="YouTube &amp; Shorts" data-type="youtube" data-region="br">
+              <div class="meta">
+                <span class="badge cat">YouTube &amp; Shorts</span>
+                <span class="badge type">YouTube</span>
+                <span class="badge region">🇧🇷 Brasil</span>
+                <span class="badge topic-tag">#WatchTime</span><span class="badge topic-tag">#YouTubeShorts</span><span class="badge topic-tag">#Retencao</span>
+                <span class="time">01/12 17:00</span>
+              </div>
+              <h3 class="card-title">
+                <a href="https://exemplo.org/ab-test-thumbnails-ctr" target="_blank" rel="noopener noreferrer">Testes A/B de thumbnails e ganchos visuais com IA elevam CTR médio em 24% no YouTube</a>
+              </h3>
+              
+              <p class="summary">Canais de médio porte combinam contraste alto, rosto expressivo e no máximo 3 palavras na capa para vencer a fadiga do feed inicial.</p>
+              
+              <div class="card-footer">
+                <span class="source">Fonte: <strong>YouTube Growth Brasil (Demo)</strong></span>
+                <div class="actions">
+                  <button class="read-btn" type="button" onclick="toggleRead('demo06', this)">Marcar lido</button>
+                  <a class="open-btn" href="https://exemplo.org/ab-test-thumbnails-ctr" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+                </div>
+              </div>
+            </article>
+            
+    </main>
+
+    <details class="health">
+      <summary>🩺 Saúde das fontes (4 ativas · 0 com erro · 2 opcionais)</summary>
+      <ul><li>🟢 <strong>Observatório Social BR (Demo)</strong> (news): 14 itens</li><li>🟢 <strong>Creator Metrics Lab (Demo)</strong> (youtube): 11 itens</li><li>🟢 <strong>Radar TikTok &amp; Trends (Demo)</strong> (news): 9 itens</li><li>🟢 <strong>Marketing Data Review (Demo)</strong> (podcast): 6 itens</li><li>🟡 <strong>YouTube Data API v3 (Opcional)</strong> (youtube_api): Modo Zero-API ativo nesta demonstração.</li><li>🟡 <strong>Meta Graph API (Opcional)</strong> (meta_api): Modo Zero-API ativo nesta demonstração.</li></ul>
+    </details>
+
+    
+    <section class="kikico-brand" aria-label="Mini-mundo de KIKICO">
+      <img class="kikico-logo" src="data:image/jpeg;base64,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" alt="Logomarca KIKICO" width="56" height="56" />
+      <div class="kikico-links">
+        <a class="kikico-link" href="https://kikico.com.br/" target="_blank" rel="noopener noreferrer">🌐 Site</a>
+        <a class="kikico-link" href="https://www.youtube.com/@minimundodokikico" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+        <a class="kikico-link" href="https://www.instagram.com/minimundodokikico" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      </div>
+      <p class="kikico-tagline">Feito por família, para famílias! Conheça e compartilhe!</p>
+    </section>
+    
+
+    <footer>
+      Gerado automaticamente pelo TN_dashdiario_bot em 02/12/2026 07:00 (America/Sao_Paulo) • Arquivo 100% offline.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "demo_algoritmo_retencao_read_2026-12-02";
+    let activeFilter = "all";
+
+    function loadReadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        saved.forEach(id => {
+          const card = document.querySelector(`.card[data-id="${id}"]`);
+          if (card) {
+            card.classList.add("is-read");
+            const btn = card.querySelector(".read-btn");
+            if (btn) btn.textContent = "Lido ✓";
+          }
+        });
+      } catch (e) {}
+    }
+
+    function toggleRead(id, btn) {
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (!card) return;
+      const isRead = card.classList.toggle("is-read");
+      btn.textContent = isRead ? "Lido ✓" : "Marcar lido";
+      try {
+        const current = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+        if (isRead) current.add(id); else current.delete(id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...current]));
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+      try {
+        localStorage.setItem("demo_algoritmo_retencao_theme", document.body.classList.contains("light") ? "light" : "dark");
+      } catch (e) {}
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("search").value || "").toLowerCase().trim();
+      document.querySelectorAll("#feed .card").forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const cat = card.dataset.category;
+        const reg = card.dataset.region;
+        let ok = true;
+        if (activeFilter.startsWith("cat:")) ok = (cat === activeFilter.slice(4));
+        else if (activeFilter.startsWith("region:")) ok = (reg === activeFilter.slice(7));
+        if (ok && q) ok = text.includes(q);
+        card.style.display = ok ? "" : "none";
+      });
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    try {
+      if (localStorage.getItem("demo_algoritmo_retencao_theme") === "light") document.body.classList.add("light");
+    } catch (e) {}
+    loadReadState();
+  </script>
+</body>
+</html>

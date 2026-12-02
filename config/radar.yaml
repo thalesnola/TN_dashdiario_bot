@@ -1,0 +1,204 @@
+# ==============================================================================
+# TN_dashdiario_bot — Configuração de Exemplo (100% Editável para Qualquer Área)
+# Nicho padrão de exemplo: Algoritmo e Retenção em Redes Sociais
+#
+# Para personalizar para a SUA área em poucos minutos:
+#   Opção A) Use o prompt pronto em docs/PROMPT_IA_SETUP.md com sua IA favorita
+#   Opção B) Execute no terminal: python -m src.setup_wizard
+# ==============================================================================
+
+profile:
+  id: "radar_algoritmo_retencao"
+  icon: "📈"
+  name: "Radar — Algoritmo & Retenção em Redes Sociais"
+  subtitle: "Curadoria automatizada sobre algoritmos, retenção, ganchos, alcance orgânico e economia de criadores (BR & Mundo)"
+  scope_label: "Brasil & Mundo"
+  # Opções suportadas: diario | semanal | quinzenal | mensal
+  period_label: "diario"
+  file_prefix: "radar-algoritmo-retencao"
+  seen_file: "data/seen_radar.json"
+  accent_gradient: "linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)"
+  chart_title: "📊 Top Temas em Alta"
+  hashtags_title: "🏷️ Principais Hashtags & Termos em Alta"
+  insights_title: "💡 Insights Estratégicos & Oportunidades"
+  podcast_show_name: "Radar Algoritmo e Retenção"
+  podcast_intro_scope: "sobre algoritmos de recomendação, retenção de audiência, Reels, Shorts, TikTok e estratégias de alcance orgânico no Brasil e no mundo"
+  podcast_mid_comment: "Mais do que correr atrás de cada mudança de algoritmo, o segredo está em transformar esses sinais de retenção em testes práticos de gancho, ritmo e narrativa."
+  podcast_performer: "Antônio & Francisca (TN Dash Diário)"
+
+settings:
+  # Sugestão por periodicidade:
+  #   diario = 36h | semanal = 192h | quinzenal = 384h | mensal = 744h
+  lookback_hours: 36
+  max_items_per_source: 5
+  max_total_items: 20
+  max_podcast_highlights: 6
+  min_items_to_send: 1
+  timezone: "America/Sao_Paulo"
+  # Salva cada execução em data/archive/YYYY-MM.jsonl + CSV para consolidação mensal/anual
+  archive_enabled: true
+
+# Palavras-chave para filtrar fontes generalistas (quando require_filter: true)
+keywords:
+  - "algoritmo"
+  - "algorithm"
+  - "retenção"
+  - "retention"
+  - "watch time"
+  - "tempo de exibição"
+  - "reels"
+  - "shorts"
+  - "tiktok"
+  - "instagram"
+  - "youtube"
+  - "alcance orgânico"
+  - "organic reach"
+  - "engajamento"
+  - "engagement"
+  - "hook"
+  - "gancho"
+  - "creator economy"
+  - "viral"
+  - "ctr"
+  - "thumbnail"
+
+# Taxonomia de temas para o Gráfico de Barras SVG no HTML e Consolidador Mensal/Anual
+topic_taxonomy:
+  "Algoritmos & Distribuição Orgânica":
+    - "algoritmo"
+    - "algorithm"
+    - "alcance"
+    - "reach"
+    - "recomendação"
+    - "recommendation"
+    - "feed"
+    - "ranking"
+    - "for you"
+    - "explorar"
+    - "seo social"
+  "Retenção, Ganchos & Watch Time":
+    - "retenção"
+    - "retention"
+    - "watch time"
+    - "tempo de exibição"
+    - "hook"
+    - "gancho"
+    - "primeiros 3 segundos"
+    - "storytelling"
+    - "ritmo"
+    - "edição"
+    - "loop"
+    - "ctr"
+  "Vídeos Curtos (Reels, Shorts & TikTok)":
+    - "reels"
+    - "shorts"
+    - "tiktok"
+    - "vídeo curto"
+    - "short-form"
+    - "vertical video"
+    - "trial reels"
+    - "carrossel"
+  "Monetização, Leads & Creator Economy":
+    - "creator economy"
+    - "monetização"
+    - "monetization"
+    - "leads"
+    - "conversão"
+    - "funil"
+    - "comunidade"
+    - "patrocínio"
+    - "ads"
+    - "mídia paga"
+  "IA na Criação & Análise de Dados":
+    - "inteligência artificial"
+    - "ai"
+    - "ia"
+    - "automação"
+    - "analytics"
+    - "métricas"
+    - "dados"
+    - "teste a/b"
+    - "thumbnail"
+
+# ==============================================================================
+# Fontes Abertas (100% Zero-API — RSS / Google News / Blogs)
+# ==============================================================================
+sources:
+  - name: "Google News BR — Algoritmo Instagram e Reels"
+    type: "news"
+    lang: "pt"
+    region: "br"
+    category_hint: "Algoritmos"
+    priority: 10
+    url: "https://news.google.com/rss/search?q=(algoritmo+instagram+OR+reels+alcance+OR+%22reten%C3%A7%C3%A3o%22+redes+sociais)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+
+  - name: "Google News BR — YouTube Shorts e Retenção"
+    type: "news"
+    lang: "pt"
+    region: "br"
+    category_hint: "YouTube & Shorts"
+    priority: 9
+    url: "https://news.google.com/rss/search?q=(%22youtube+shorts%22+OR+%22algoritmo+do+youtube%22+OR+%22creator+economy%22)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+
+  - name: "Google News BR — TikTok e Vídeos Curtos"
+    type: "news"
+    lang: "pt"
+    region: "br"
+    category_hint: "TikTok & Tendências"
+    priority: 9
+    url: "https://news.google.com/rss/search?q=(algoritmo+tiktok+OR+%22v%C3%ADdeos+curtos%22+engajamento)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+
+  - name: "Social Media Today"
+    type: "news"
+    lang: "en"
+    region: "global"
+    category_hint: "Algoritmos"
+    priority: 10
+    require_filter: true
+    url: "https://www.socialmediatoday.com/feeds/news/"
+
+  - name: "Tubefilter (YouTube & Creator Economy)"
+    type: "news"
+    lang: "en"
+    region: "global"
+    category_hint: "YouTube & Shorts"
+    priority: 9
+    require_filter: true
+    url: "https://www.tubefilter.com/feed/"
+
+  - name: "Buffer Blog — Social Media Strategy"
+    type: "news"
+    lang: "en"
+    region: "global"
+    category_hint: "Estratégia & Retenção"
+    priority: 8
+    require_filter: true
+    url: "https://buffer.com/resources/rss/"
+
+  - name: "Google News EN — Social Media Algorithm & Retention"
+    type: "news"
+    lang: "en"
+    region: "global"
+    category_hint: "Retenção & Dados"
+    priority: 8
+    url: "https://news.google.com/rss/search?q=(%22instagram+algorithm%22+OR+%22youtube+retention%22+OR+%22tiktok+algorithm%22)+when:7d&hl=en-US&gl=US&ceid=US:en"
+
+# ==============================================================================
+# Prospecção Avançada Opcional (Meta Graph API + YouTube Data API v3)
+# Só é executada se YOUTUBE_API_KEY e/ou META_ACCESS_TOKEN estiverem no .env/Secrets.
+# Leia docs/GUIA_APIS_AVANCADAS.md antes de ativar!
+# ==============================================================================
+advanced_sources:
+  youtube_api:
+    enabled: false
+    queries:
+      - "youtube retention algorithm strategy"
+      - "algoritmo instagram reels retencao"
+    max_results_per_query: 5
+    region_code: "BR"
+  meta_api:
+    enabled: false
+    hashtags:
+      - "marketingdigital"
+      - "algoritmoinstagram"
+    max_results_per_hashtag: 5

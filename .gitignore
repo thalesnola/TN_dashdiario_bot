@@ -1,0 +1,32 @@
+# Ambiente virtual e cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Segredos e variáveis locais (NUNCA subir para o GitHub!)
+.env
+.env.local
+*.pem
+*.key
+credentials.json
+token.json
+
+# Saídas geradas em execução local
+output/*
+!output/.gitkeep
+
+# Histórico pessoal e arquivos consolidados locais
+data/*.json
+data/archive/*.jsonl
+data/archive/*.csv
+data/archive/*.html
+!data/archive/.gitkeep
+
+# Sistema operacional / IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="100%" role="img" aria-label="Diagrama animado da arquitetura do TN_dashdiario_bot">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090e1f"/>
+      <stop offset="50%" stop-color="#0f172e"/>
+      <stop offset="100%" stop-color="#131c36"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { font: 700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f8fafc; }
+      .sub { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .card-title { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f1f5f9; }
+      .card-item { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #cbd5e1; }
+      .pill-text { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #e2e8f0; letter-spacing: 0.4px; }
+      .flow-line { fill: none; stroke-width: 2.2; stroke-dasharray: 6 6; opacity: 0.72; animation: dashMove 1.4s linear infinite; }
+      .pulse { animation: pulseAnim 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .float-slow { animation: floatY 4s ease-in-out infinite; }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseAnim {
+        0%, 100% { opacity: 0.55; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.28); }
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="460" rx="20" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Subtle grid dots -->
+  <g fill="#1e293b" opacity="0.55">
+    <circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="40" r="1.5"/><circle cx="200" cy="40" r="1.5"/>
+    <circle cx="920" cy="40" r="1.5"/><circle cx="1000" cy="40" r="1.5"/><circle cx="1080" cy="40" r="1.5"/>
+    <circle cx="40" cy="420" r="1.5"/><circle cx="1080" cy="420" r="1.5"/>
+  </g>
+
+  <!-- Header -->
+  <text x="36" y="44" class="title">⚡ TN_dashdiario_bot — Fluxo de Inteligência Automatizada</text>
+  <text x="36" y="65" class="sub">Coleta Zero-API (ou Meta/YouTube API) → Processamento &amp; Insights → Dashboard Offline + Podcast MP3 → Telegram, E-mail &amp; Estratégia</text>
+
+  <!-- Live status badge -->
+  <g transform="translate(918, 26)">
+    <rect width="166" height="28" rx="14" fill="#132238" stroke="#34d399" stroke-width="1"/>
+    <circle cx="18" cy="14" r="4.5" fill="#34d399" class="pulse"/>
+    <text x="32" y="18" class="pill-text">100% AUTOMATIZÁVEL</text>
+  </g>
+
+  <!-- Animated flow paths -->
+  <path id="p1" d="M 244 195 C 268 195, 272 195, 296 195" class="flow-line" stroke="url(#accentBlue)"/>
+  <path id="p2" d="M 526 195 C 550 195, 554 195, 578 195" class="flow-line" stroke="url(#accentPurple)"/>
+  <path id="p3" d="M 812 195 C 836 195, 840 195, 864 195" class="flow-line" stroke="url(#accentGreen)"/>
+
+  <!-- Glowing motion particles traveling across pipeline -->
+  <circle r="4.5" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 244 195 L 296 195"/>
+  </circle>
+  <circle r="4.5" fill="#c084fc" filter="url(#glow)">
+    <animateMotion dur="2.0s" begin="0.5s" repeatCount="indefinite" path="M 526 195 L 578 195"/>
+  </circle>
+  <circle r="4.5" fill="#34d399" filter="url(#glow)">
+    <animateMotion dur="2.0s" begin="1.0s" repeatCount="indefinite" path="M 812 195 L 864 195"/>
+  </circle>
+
+  <!-- STAGE 1: FONTES & COLETA -->
+  <g transform="translate(34, 96)" class="float-slow">
+    <rect width="210" height="218" rx="14" fill="#111a33" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect width="210" height="36" rx="14" fill="url(#accentBlue)" opacity="0.18"/>
+    <text x="16" y="23" class="card-title">1. Fontes &amp; Coleta</text>
+    <text x="16" y="58" class="card-item">• Google News RSS (BR/Global)</text>
+    <text x="16" y="80" class="card-item">• Portais, Blogs &amp; Podcasts</text>
+    <text x="16" y="102" class="card-item">• Mini-Questionário de IA</text>
+    <text x="16" y="124" class="card-item">  (fontes próprias ou auto)</text>
+    <rect x="14" y="144" width="182" height="58" rx="9" fill="#0c1327" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="24" y="164" class="card-item" fill="#fbbf24">⚡ Modo Avançado (Opcional):</text>
+    <text x="24" y="182" class="card-item">• YouTube Data API v3</text>
+    <text x="24" y="196" class="card-item">• Meta Graph API (IG/FB)</text>
+  </g>
+
+  <!-- STAGE 2: MOTOR IA & ANALYTICS -->
+  <g transform="translate(296, 96)">
+    <rect width="230" height="218" rx="14" fill="#111a33" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="230" height="36" rx="14" fill="url(#accentPurple)" opacity="0.2"/>
+    <text x="16" y="23" class="card-title">2. Motor de Inteligência</text>
+    <text x="16" y="58" class="card-item">• Deduplicação semântica</text>
+    <text x="16" y="80" class="card-item">• Tradução automática PT-BR</text>
+    <text x="16" y="102" class="card-item">• Ranking de Top Temas</text>
+    <text x="16" y="124" class="card-item">• Extração de #Hashtags</text>
+    <text x="16" y="146" class="card-item">• Geração de Insights</text>
+    <rect x="14" y="162" width="202" height="40" rx="9" fill="#0c1327" stroke="#818cf8" stroke-opacity="0.45"/>
+    <text x="24" y="180" class="card-item">📦 Base Estruturada Contínua</text>
+    <text x="24" y="195" class="card-item">   JSONL + CSV (Mensal/Anual)</text>
+  </g>
+
+  <!-- STAGE 3: ENTREGÁVEIS -->
+  <g transform="translate(578, 96)" class="float-slow">
+    <rect width="234" height="218" rx="14" fill="#111a33" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="234" height="36" rx="14" fill="url(#accentGreen)" opacity="0.18"/>
+    <text x="16" y="23" class="card-title">3. Entregáveis Prontos</text>
+    <text x="16" y="58" class="card-item">📄 Dashboard HTML Offline</text>
+    <text x="16" y="78" class="card-item">   Gráficos SVG, Busca e Filtros</text>
+    <text x="16" y="104" class="card-item">🎙️ Podcast MP3 (2 Vozes)</text>
+    <text x="16" y="124" class="card-item">   Antônio &amp; Francisca (PT-BR)</text>
+    <text x="16" y="150" class="card-item">📊 Consolidado Estratégico</text>
+    <text x="16" y="170" class="card-item">   Relatório Mensal / Anual</text>
+    <text x="16" y="196" class="card-item">🌟 Selo KIKICO estruturado</text>
+  </g>
+
+  <!-- STAGE 4: DISTRIBUIÇÃO & ESTRATÉGIA -->
+  <g transform="translate(864, 96)">
+    <rect width="222" height="218" rx="14" fill="#111a33" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="222" height="36" rx="14" fill="url(#accentAmber)" opacity="0.18"/>
+    <text x="16" y="23" class="card-title">4. Entrega &amp; Decisão</text>
+    <text x="16" y="58" class="card-item">✈️ Canal do Telegram (Bot)</text>
+    <text x="16" y="80" class="card-item">📧 E-mail SMTP (HTML + Anexo)</text>
+    <text x="16" y="102" class="card-item">📁 Artefatos GitHub / Local</text>
+    <rect x="14" y="122" width="194" height="80" rx="9" fill="#0c1327" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="24" y="142" class="card-item" fill="#34d399">🎯 Uso Estratégico:</text>
+    <text x="24" y="160" class="card-item">• Geração de Leads &amp; Pautas</text>
+    <text x="24" y="176" class="card-item">• Campanhas MKT / Sociais</text>
+    <text x="24" y="192" class="card-item">• Reposicionamento de Marca</text>
+  </g>
+
+  <!-- BOTTOM ORCHESTRATION BAR -->
+  <g transform="translate(34, 342)">
+    <rect width="1052" height="86" rx="14" fill="#0e162c" stroke="#334155" stroke-width="1.2"/>
+    <text x="22" y="29" class="card-title">⏱️ Orquestração Flexível — Você escolhe a frequência, o horário exato e onde rodar</text>
+
+    <g transform="translate(22, 44)">
+      <rect width="142" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="71" y="18" text-anchor="middle" class="pill-text">📅 DIÁRIO</text>
+    </g>
+    <g transform="translate(176, 44)">
+      <rect width="142" height="28" rx="14" fill="#1e293b" stroke="#818cf8" stroke-opacity="0.5"/>
+      <text x="71" y="18" text-anchor="middle" class="pill-text">📆 SEMANAL</text>
+    </g>
+    <g transform="translate(330, 44)">
+      <rect width="150" height="28" rx="14" fill="#1e293b" stroke="#c084fc" stroke-opacity="0.5"/>
+      <text x="75" y="18" text-anchor="middle" class="pill-text">🗓️ QUINZENAL</text>
+    </g>
+    <g transform="translate(492, 44)">
+      <rect width="142" height="28" rx="14" fill="#1e293b" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="71" y="18" text-anchor="middle" class="pill-text">📊 MENSAL</text>
+    </g>
+    <g transform="translate(656, 44)">
+      <rect width="182" height="28" rx="14" fill="#172554" stroke="#60a5fa"/>
+      <text x="91" y="18" text-anchor="middle" class="pill-text">☁️ GITHUB ACTIONS</text>
+    </g>
+    <g transform="translate(850, 44)">
+      <rect width="180" height="28" rx="14" fill="#14532d" stroke="#34d399"/>
+      <text x="90" y="18" text-anchor="middle" class="pill-text">💻 MÁQUINA LOCAL</text>
+    </g>
+  </g>
+</svg>
